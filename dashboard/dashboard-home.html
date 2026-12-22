@@ -24,21 +24,21 @@
                 <ul>
                     <li class="active">
                         <a href="dashboard-home.html">
-                            <span class="nav-icon">⌂</span>
+                            <div class="nav-icon"><img src="../images/location_6612252.png" alt="Overview icon"></div>
                             <span>Overview</span>
                         </a>
                     </li>
 
                     <li>
                         <a href="dashboard-blogs.html">
-                            <span class="nav-icon">▤</span>
+                            <span class="nav-icon"><img src="../images/writer_6095418.png" alt="Blogs icon"></span>
                             <span>Blogs</span>
                         </a>
                     </li>
 
                     <li>
                         <a href="dashboard-add-a-blog.html">
-                            <span class="nav-icon">✎</span>
+                            <span class="nav-icon"><img src="../images/web_17768243.png" alt="Add blog icon"></span>
                             <span>Add a blog</span>
                         </a>
                     </li>
@@ -60,23 +60,42 @@
 
                     <button class="messages-button" type="button"
                             aria-label="Messages">
-                        <span class="header-icon">▰</span>
+                        <span class="header-icon"><img src="../images/message_5803012.png" alt="Messages icon"></span>
                         <span class="notification-count">3</span>
                     </button>
 
                     <button class="notifications-button" type="button"
                             aria-label="Notifications">
-                        <span class="header-icon">♟</span>
+                        <span class="header-icon"><img src="../images/notification_17383071.png" alt="Notifications icon"></span>
                         <span class="notification-count">3</span>
                     </button>
 
-                    <div class="profile-container">
-                        <img
-                            src="../images/image.jpg"
-                            alt="Usanase's profile picture"
-                            class="profile-image"
-                        >
-                    </div>
+
+<div class="profile-container">
+
+    <button
+        type="button"
+        class="profile-button"
+        id="profile-button"
+        aria-label="Open profile menu"
+        aria-expanded="false"
+        aria-controls="profile-menu"
+    >
+        <img
+            src="../dashboard/images/anonymous_user.png"
+            alt="Usanase's profile picture"
+            class="profile-image"
+        >
+    </button>
+
+    <div class="profile-menu" id="profile-menu" hidden>
+        <button type="button" id="logout-button">
+            Logout
+        </button>
+    </div>
+
+</div>
+
 
                 </div>
 
@@ -90,7 +109,7 @@
                         <h2>Blogs</h2>
                         <p class="stat-number">04</p>
                     </div>
-                    <div class="stat-icon" aria-hidden="true">▤</div>
+                    <div class="stat-icon" aria-hidden="true"><img src="../images/writer_6095418.png" alt="Stats icon"></div>
                 </article>
 
                 <article class="stat-card likes-stat">
@@ -98,7 +117,7 @@
                         <h2>Likes</h2>
                         <p class="stat-number">12</p>
                     </div>
-                    <div class="stat-icon" aria-hidden="true">👍</div>
+                    <div class="stat-icon" aria-hidden="true"><img src="../images/like_9807775.png" alt="Likes icon"></div>
                 </article>
 
                 <article class="stat-card comments-stat">
@@ -106,7 +125,7 @@
                         <h2>Comments</h2>
                         <p class="stat-number">24</p>
                     </div>
-                    <div class="stat-icon" aria-hidden="true">☰</div>
+                    <div class="stat-icon" aria-hidden="true"><img src="../images/message_9352234.png" alt="Likes icon"></div>
                 </article>
 
             </section>
@@ -125,7 +144,7 @@
                         <button class="delete-message-button"
                                 type="button"
                                 aria-label="Delete message from John Doe">
-                            🗑
+                            <img src="../images/trash_5165608.png" alt="Delete icon">
                         </button>
                     </article>
 
@@ -137,7 +156,7 @@
                         <button class="delete-message-button"
                                 type="button"
                                 aria-label="Delete message from John Doe">
-                            🗑
+                            <img src="../images/trash_5165608.png" alt="Delete icon">
                         </button>
                     </article>
 
@@ -149,7 +168,7 @@
                         <button class="delete-message-button"
                                 type="button"
                                 aria-label="Delete message from John Doe">
-                            🗑
+                            <img src="../images/trash_5165608.png" alt="Delete icon">
                         </button>
                     </article>
 
@@ -160,6 +179,8 @@
         </main>
 
     </div>
-
+    <script src="../js/config.js"></script>
+    <script src="../js/api.js"></script>
+    <script src="./dashboard.js"></script>
 </body>
 </html>
