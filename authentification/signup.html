@@ -1,0 +1,171 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sign Up | Usanase</title>
+
+    <link rel="stylesheet" href="./authentification.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="auth-header">
+
+        <div class="logo">
+            <span class="logo-circle">U</span>
+            <h2>Usanase</h2>
+        </div>
+
+        <nav class="navbar">
+            <a href="../index.html">Home</a>
+            <a href="../index.html#about">About</a>
+            <a href="../index.html#skills">Skills</a>
+            <a href="../index.html#blog">Blog</a>
+            <a href="../index.html#contact">Contact</a>
+        </nav>
+
+        <div class="auth-buttons">
+            <a href="signin.html" class="signin-btn">Sign In</a>
+            <a href="signup.html" class="signup-btn active">Sign Up</a>
+        </div>
+
+    </header>
+
+
+    <!-- Main Sign-up Section -->
+    <main class="signup-container">
+
+        <!-- Welcome Section -->
+        <section class="welcome-section">
+
+            <div class="welcome-text">
+                <h1>
+                    Join My
+                    <span>Community</span>
+                </h1>
+
+                <p>
+                    Create your account and explore my
+                    portfolio, read blogs, and stay connected.
+                </p>
+            </div>
+
+            <div class="welcome-image">
+                <img
+                    src="./images/usanase-signup-illustration.png"
+                    alt="Illustration of a woman working on her laptop"
+                >
+            </div>
+
+        </section>
+
+
+        <!-- Registration Form -->
+        <section class="signup-form-section">
+
+            <div class="form-heading">
+                <h1>Create Account</h1>
+                <p>It's free and only takes a minute!</p>
+            </div>
+
+            <form id="signup-form" novalidate>
+
+                <div class="input-group">
+                    <label for="fullname">Full Name</label>
+                    <input
+                        type="text"
+                        id="fullname"
+                        name="fullname"
+                        placeholder="Full Name"
+                        required
+                    >
+                </div>
+
+                <div class="input-group">
+                    <label for="email">Email Address</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Email Address"
+                        required
+                    >
+                </div>
+
+                <div class="input-group">
+                    <label for="password">Password</label>
+                   <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Password"
+                        required
+                        >
+
+
+                </div>
+
+                <div class="input-group">
+                    <label for="confirm-password">
+                        Confirm Password
+                    </label>
+                 <input
+                        type="password"
+                        id="confirm-password"
+                        name="confirm-password"
+                        placeholder="Confirm Password"
+                        required
+                        >
+
+
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    Sign Up <span>→</span>
+                </button>
+
+            </form>
+
+            <div class="divider">
+                <span>or</span>
+            </div>
+
+            <button type="button" class="google-btn">
+                Sign up with Google
+            </button>
+
+            <p class="signin-link">
+                Already have an account?
+                <a href="signin.html">Sign In</a>
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="auth-footer">
+
+        <p>© 2026 Usanase. All rights reserved.</p>
+
+        <div class="footer-links">
+            <a href="#">GitHub</a>
+            <a href="#">LinkedIn</a>
+            <a href="#">Contact</a>
+        </div>
+
+    </footer>
+
+
+    <script src="../js/config.js"></script>
+    <script src="../js/api.js"></script>
+    <script src="./authentification.js"></script>
+
+</body>
+</html>

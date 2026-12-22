@@ -27,7 +27,7 @@ body {
 
 
 .sidebar {
-    width: 150px;
+    width: 200px;
     flex-shrink: 0;
     padding: 25px 20px;
     background-color: rgba(255, 255, 255, 0.45);
@@ -53,7 +53,7 @@ body {
 }
 
 .logo-container p {
-    font-size: 13px;
+    font-size: 20px;
     font-weight: bold;
 }
 
@@ -72,25 +72,27 @@ body {
     display: flex;
     align-items: center;
     gap: 8px;
-    padding: 10px 5px;
+    padding: 5px 5px;
     text-decoration: none;
     color: #111111;
-    font-size: 13px;
+    font-size: 16px;
     font-weight: bold;
     white-space: nowrap;
 }
 
-.sidebar-navigation li.active {
+.sidebar-navigation li:hover a {
     background-color: #dfff00;
 }
+
+
 
 .sidebar-navigation li.active a {
     color: #5420c9;
 }
 
-.nav-icon {
-        width: 55px;
-        height: 55px;
+.nav-icon img {
+        width: 50px;
+        height: 50px;
     }
 
 
@@ -110,12 +112,12 @@ body {
 }
 
 .dashboard-welcome h1 {
-    font-size: 14px;
+    font-size: 18px;
     margin-bottom: 10px;
 }
 
 .dashboard-welcome p {
-    font-size: 11px;
+    font-size: 14px;
 }
 
 .header-actions {
@@ -123,6 +125,13 @@ body {
     align-items: center;
     gap: 20px;
 }
+
+.header-actions img{
+    width: 35px;
+    height: 35px;
+
+}
+
 
 .header-actions button {
     position: relative;
@@ -132,13 +141,14 @@ body {
 }
 
 .header-icon {
-    font-size: 30px;
+    width: 25px;
+    height: 25px;
 }
 
 .notification-count {
     position: absolute;
-    top: -5px;
-    right: -7px;
+    top: -2px;
+    right: -5px;
     width: 18px;
     height: 18px;
     border-radius: 50%;
@@ -155,25 +165,72 @@ body {
     background-color: #00c878;
 }
 
+.notifications-button .notification-count {
+    top: 1px;
+    right: 1px;
+
+}
+
 .profile-container {
-    width: 45px;
-    height: 45px;
-    border-radius: 50%;
-    overflow: hidden;
+    position: relative;
+    width: 55px;
+    height: 55px;
     flex-shrink: 0;
 }
 
-.profile-image {
+.profile-button {
+    width: 55px;
+    height: 55px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.profile-container .profile-image {
+    display: block;
     width: 100%;
     height: 100%;
+    border-radius: 50%;
     object-fit: cover;
 }
+
+/* Profile dropdown menu */
+.profile-menu {
+    position: absolute;
+    top: 65px;
+    right: 0;
+    width: 130px;
+    padding: 8px;
+    background-color: #ffffff;
+    border-radius: 6px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+    z-index: 10;
+}
+
+.profile-menu button {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    background-color: transparent;
+    text-align: left;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.profile-menu button:hover {
+    background-color: #f0e6f7;
+}
+
+/* follow */
+
 
 
 .dashboard-statistics {
     display: flex;
     justify-content: space-between;
-    gap: 15px;
+    gap: 35px;
     width: 100%;
     margin-bottom: 65px;
 }
@@ -182,7 +239,10 @@ body {
     flex: 1 1 0;
     min-width: 0;
     min-height: 84px;
-    padding: 8px;
+    padding-top: 8px;
+    padding-bottom: 8px;
+    padding-left: 9px;
+    padding-right: 40px;
     background-color: #ffffff;
     display: flex;
     justify-content: space-between;
@@ -191,34 +251,37 @@ body {
 }
 
 .stat-information h2 {
-    font-size: 18px;
+    font-size: 25px;
     margin-bottom: 12px;
 }
 
 .stat-number {
-    font-size: 38px;
+    font-size: 60px;
     font-weight: bold;
 }
 
-.stat-icon {
+.stat-icon img {
     font-size: 38px;
     color: #6224c9;
+    width: 70px;
+    height: 70px;
 }
-
-
-
 
 .messages-panel {
     width: 75%;
-    max-width: 500px;
+    max-width: 600px;
     min-height: 185px;
     margin-left: 15px;
-    padding: 10px;
+    padding-right: 40px;
+    padding-left: 15px;
+    padding-top: 15px;
+    padding-bottom: 70px;
     background-color: #ffffff;
 }
 
 .messages-panel > h2 {
-    font-size: 11px;
+    font-size: 14px;
+    font-weight:bold;
     margin-bottom: 10px;
 }
 
@@ -237,18 +300,512 @@ body {
 }
 
 .message-content h3 {
-    font-size: 11px;
+    font-size: 16px;
     margin-bottom: 8px;
 }
 
 .message-content p {
-    font-size: 11px;
+    font-size: 16px;
 }
 
 .delete-message-button {
+    width: 20px;
+    height: 20px;
     border: none;
     background: transparent;
-    color: #ff3973;
-    font-size: 20px;
+     overflow: hidden;
+    flex-shrink: 0;
+
+}
+
+.delete-message-button img {
+    width: 100%;
+    height: 100%;
+}
+
+
+
+.add-blog-form{
+
+    width: 420px;
+    height: 500px;
+    margin-left: 20px;
+    margin-top: 20px;
+    padding-left: 30px;
+    padding-top: 20px;
+    background-color: #ffffff;
+
+}
+.form-group label{
+ display:block;
+ padding-bottom: 2%;
+}
+
+.form-group input{
+    height: 50px;
+}
+
+.form-group input,textarea {
+    width: 350px;
+    padding: 8px;
+    margin-bottom: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 14px;
+}
+.form-group input[type="file"] {
+    border: none;
+
+}
+.form-group input[type="file"]::file-selector-button {
+    background-color: #ffffff;
+    border: 1px solid #ccc;
+    padding: 5px 10px;
+    border-radius: 4px;
     cursor: pointer;
+}
+
+
+
+.publish-blog-button{
+    width:90px;
+    height: 40px;
+    background-color: rgb(100, 2, 191);
+    color: white;
+    border: 1px solid rgb(100, 2, 191);;
+    border-radius: 5px;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.blog-management-heading h2 {
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+/* Blogs container */
+
+.blogs-container {
+    width: 100%;
+    padding: 10px 22px;
+    background: linear-gradient(
+        120deg,
+        #faf7fc,
+        #eee5f5
+    );
+    box-sizing: border-box;
+    overflow-x: auto;
+}
+
+
+/* Blogs table */
+
+.blogs-table {
+    width: 60%;
+    min-width: 520px;
+    border-collapse: separate;
+    border-spacing: 0 10px;
+    table-layout: fixed;
+}
+
+/* Actions column */
+.blogs-table .actions {
+    vertical-align: middle;
+}
+
+
+/* Table headings and cells */
+
+.blogs-table th,
+.blogs-table td {
+    padding: 17px 15px;
+    text-align: left;
+    font-size: 20px;
+    font-weight: 400;
+    background-color: #ffffff ;
+}
+
+
+/* Column widths */
+
+.blogs-table th:nth-child(1),
+.blogs-table td:nth-child(1) {
+    width: 36%;
+}
+
+.blogs-table th:nth-child(2),
+.blogs-table td:nth-child(2) {
+    width: 35%;
+}
+
+.blogs-table th:nth-child(3),
+.blogs-table td:nth-child(3) {
+    width: 29%;
+}
+
+
+/* Header row */
+
+.blogs-table thead tr {
+    box-shadow: 0 4px 5px rgba(0, 0, 0, 0.25);
+}
+
+
+/* Blog entries */
+
+.blogs-table tbody tr {
+    box-shadow: 0 4px 5px rgba(0, 0, 0, 0.25);
+}
+
+
+
+/* Container for the two buttons */
+.action-buttons {
+    display: flex;
+    align-items: center;
+    justify-content:space-around;
+
+}
+
+/* Action buttons */
+.action-buttons button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+}
+
+/* Action icons */
+.action-buttons img {
+    display: block;
+    width: 25px;
+    height: 25px;
+    padding: 0;
+}
+
+.action-buttons .delete-btn img{
+    border: none;
+    background-color:transparent;
+
+
+}
+
+
+/* =========================================
+   RESPONSIVE DESIGN - DASHBOARD
+========================================= */
+
+
+/* TABLETS AND SMALL LAPTOPS */
+@media screen and (max-width: 1024px) {
+
+    .sidebar {
+        width: 180px;
+        padding: 20px 15px;
+    }
+
+    .dashboard-main {
+        padding: 20px 15px;
+    }
+
+    .dashboard-statistics {
+        gap: 15px;
+        flex-wrap: wrap;
+        margin-bottom: 40px;
+    }
+
+    .stat-card {
+        flex: 1 1 45%;
+        padding: 10px;
+    }
+
+    .stat-number {
+        font-size: 45px;
+    }
+
+    .stat-information h2 {
+        font-size: 20px;
+    }
+
+    .stat-icon img {
+        width: 55px;
+        height: 55px;
+    }
+
+    .messages-panel {
+        width: 90%;
+        padding-right: 20px;
+    }
+
+    .blogs-table {
+        width: 100%;
+    }
+}
+
+
+/* TABLETS */
+@media screen and (max-width: 768px) {
+
+    .dashboard-container {
+        flex-direction: column;
+    }
+
+    /* Sidebar */
+    .sidebar {
+        width: 100%;
+        padding: 15px 20px;
+    }
+
+    .logo-container {
+        margin-bottom: 20px;
+    }
+
+    .sidebar-navigation ul {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .sidebar-navigation li {
+        width: auto;
+    }
+
+    .sidebar-navigation a {
+        padding: 8px;
+        font-size: 14px;
+    }
+
+    .nav-icon img {
+        width: 30px;
+        height: 30px;
+    }
+
+    /* Main dashboard */
+    .dashboard-main {
+        width: 100%;
+        padding: 20px;
+    }
+
+    .dashboard-header {
+        flex-wrap: wrap;
+        margin-bottom: 25px;
+    }
+
+    .header-actions {
+        gap: 15px;
+    }
+
+    /* Statistics */
+    .dashboard-statistics {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px;
+        margin-bottom: 35px;
+    }
+
+    .stat-card {
+        width: 100%;
+    }
+
+    /* Messages */
+    .messages-panel {
+        width: 100%;
+        max-width: none;
+        margin-left: 0;
+        padding: 15px;
+    }
+
+    /* Add blog form */
+    .add-blog-form {
+        width: 100%;
+        max-width: 500px;
+        height: auto;
+        margin: 20px 0;
+        padding: 20px;
+    }
+
+    .form-group input,
+    .form-group textarea {
+        width: 100%;
+    }
+
+    /* Blog table */
+    .blogs-container {
+        padding: 10px;
+        overflow-x: auto;
+    }
+
+    .blogs-table {
+        width: 100%;
+        min-width: 520px;
+    }
+}
+
+
+/* MOBILE PHONES */
+@media screen and (max-width: 480px) {
+
+    .sidebar {
+        padding: 15px;
+    }
+
+    .logo-container {
+        margin-bottom: 15px;
+    }
+
+    .logo-container p {
+        font-size: 18px;
+    }
+
+    .sidebar-navigation ul {
+        gap: 8px;
+    }
+
+    .sidebar-navigation a {
+        font-size: 13px;
+        gap: 5px;
+        padding: 6px;
+    }
+
+    .nav-icon img {
+        width: 24px;
+        height: 24px;
+    }
+
+    .dashboard-main {
+        padding: 15px;
+    }
+
+    .dashboard-header {
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .dashboard-welcome h1 {
+        font-size: 17px;
+    }
+
+    .header-actions {
+        gap: 12px;
+    }
+
+    .header-actions img {
+        width: 28px;
+        height: 28px;
+    }
+
+    .profile-container,
+    .profile-button {
+        width: 42px;
+        height: 42px;
+    }
+
+    /* Statistics */
+    .dashboard-statistics {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .stat-card {
+        min-height: 75px;
+        padding: 10px;
+    }
+
+    .stat-number {
+        font-size: 40px;
+    }
+
+    .stat-information h2 {
+        font-size: 18px;
+        margin-bottom: 5px;
+    }
+
+    .stat-icon img {
+        width: 45px;
+        height: 45px;
+    }
+
+    /* Messages */
+    .messages-panel {
+        padding: 15px 10px;
+    }
+
+    .message-item {
+        gap: 8px;
+    }
+
+    .message-content h3 {
+        font-size: 14px;
+    }
+
+    .message-content p {
+        font-size: 13px;
+    }
+
+    /* Add blog form */
+    .add-blog-form {
+        padding: 15px;
+    }
+
+    .form-group input {
+        height: 45px;
+    }
+
+    .publish-blog-button {
+        max-width: 100%;
+    }
+
+    /* Blog table */
+    .blogs-table th,
+    .blogs-table td {
+        padding: 12px 10px;
+        font-size: 15px;
+    }
+
+    .action-buttons img {
+        width: 22px;
+        height: 22px;
+    }
+
+    .blog-management-heading h2 {
+        font-size: 21px;
+    }
+}
+
+
+/* VERY SMALL PHONES */
+@media screen and (max-width: 360px) {
+
+    .sidebar-navigation a {
+        font-size: 12px;
+        padding: 5px;
+    }
+
+    .nav-icon img {
+        width: 20px;
+        height: 20px;
+    }
+
+    .dashboard-main {
+        padding: 10px;
+    }
+
+    .dashboard-welcome h1 {
+        font-size: 15px;
+    }
+
+    .header-actions {
+        gap: 8px;
+    }
+
+    .stat-number {
+        font-size: 35px;
+    }
+
+    .add-blog-form {
+        padding: 12px;
+    }
 }

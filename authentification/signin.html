@@ -1,0 +1,231 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sign In | Usanase</title>
+
+    <link rel="stylesheet" href="./authentification.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="auth-header">
+
+        <div class="logo">
+            <span class="logo-circle">U</span>
+            <h2>Usanase</h2>
+        </div>
+
+        <nav class="navbar">
+            <a href="../index.html">Home</a>
+            <a href="../index.html#about">About</a>
+            <a href="../index.html#skills">Skills</a>
+            <a href="../index.html#blog">Blog</a>
+            <a href="../index.html#contact">Contact</a>
+        </nav>
+
+        <div class="auth-buttons">
+            <a href="signin.html" class="signin-btn active">Sign In</a>
+            <a href="signup.html" class="signup-btn">Sign Up</a>
+        </div>
+
+    </header>
+
+
+    <!-- Main Sign-in Section -->
+    <main class="signup-container">
+
+        <!-- Welcome Section -->
+        <section class="welcome-section">
+
+            <div class="welcome-text">
+
+                <h1>
+                    Welcome
+                    <span>Back!</span>
+                </h1>
+
+                <p>
+                    It's nice to have you here again.
+                    Sign in to explore my portfolio,
+                    read my latest blogs and stay connected.
+                </p>
+
+            </div>
+
+            <div class="welcome-image">
+
+                <img
+                    src="./images/usanase-signup-illustration.png"
+                    alt="Illustration of a woman working on her laptop"
+                >
+
+            </div>
+
+        </section>
+
+
+        <!-- Sign-in Form -->
+        <section class="signin-form-section">
+
+            <div class="form-heading">
+
+                <h1>Welcome Back</h1>
+
+                <p>Sign in to your account</p>
+
+            </div>
+
+
+            <form id="signin-form" novalidate>
+
+                <!-- Email -->
+                <div class="input-group">
+
+                    <label for="email">Email Address</label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Email Address"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- Password -->
+                <div class="input-group">
+
+                    <label for="password">Password</label>
+
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Password"
+                        required
+                        >
+
+                </div>
+
+
+                <!-- Remember Me and Forgot Password -->
+                <div class="signin-options">
+
+                    <label class="remember-me">
+                        <input
+                            type="checkbox"
+                            name="remember"
+                            id="remember"
+                        >
+
+                        Remember Me
+                    </label>
+
+
+<a href="#" class="forgot-password" id="forgot-password">
+    Forgot Password?
+</a>
+
+
+                </div>
+
+
+                <!-- Submit Button -->
+                <button type="submit" class="submit-btn">
+
+                    Sign In <span>→</span>
+
+                </button>
+
+            </form>
+
+<div id="reset-password-section" class="reset-password-section" hidden>
+
+    <h2>Reset Your Password</h2>
+
+    <p>Enter your email address and we'll help you reset your password.</p>
+
+    <form id="reset-password-form" novalidate>
+
+        <div class="input-group">
+            <input
+                type="email"
+                id="reset-email"
+                name="reset-email"
+                placeholder="Enter your email"
+                required
+            >
+        </div>
+
+        <button type="submit" class="submit-btn">
+            Send Reset Link
+        </button>
+
+    </form>
+
+    <button type="button" id="back-to-signin">
+        Back to Sign In
+    </button>
+
+</div>
+
+            <!-- Divider -->
+            <div class="divider">
+
+                <span>or</span>
+
+            </div>
+
+
+            <!-- Google Sign-in -->
+            <button type="button" class="google-btn">
+
+                Sign in with Google
+
+            </button>
+
+
+            <!-- Sign-up Link -->
+            <p class="signup-link">
+
+                Don't have an account?
+
+                <a href="signup.html">Sign Up</a>
+
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="auth-footer">
+
+        <p>© 2026 Usanase. All rights reserved.</p>
+
+        <div class="footer-links">
+
+            <a href="#">GitHub</a>
+            <a href="#">LinkedIn</a>
+            <a href="#">Contact</a>
+
+        </div>
+
+    </footer>
+
+    <script src="../js/config.js"></script>
+    <script src="../js/api.js"></script>
+    <script src="./authentification.js"></script>
+
+</body>
+</html>

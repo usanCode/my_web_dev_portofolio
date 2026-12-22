@@ -25,6 +25,9 @@
                 </div>
                 <p>Usanase</p>
             </div>
+            <button class="menu-toggle" aria-label="Open navigation menu" aria-expanded="false">
+                    ☰
+                </button>
             <div>
             <ul class="nav-links">
                 <li><a href="#home">Home</a></li>
@@ -38,13 +41,13 @@
         </nav>
     </header>
     <main>
-        <div class="main-container">
+        <div class="main-container" id="home">
         <div class="text-main-container">
         <h2 class="h3-space">Hello , I am </h2>
         <h2 class="h3-space">Usanase Makala</h2>
 
         <p class="landing-paragraph">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum."</p>
-        <button class="text-main-container-butt">Say Hello </button>
+        <button class="text-main-container-butt"><a href="#contact">Say Hello </a></button>
         </div>
 <div class="image-main-container">
     <img src="./images/web-dev.jfif" alt="Web development illustration">
@@ -164,31 +167,9 @@
     exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
   </p>
 
-  <div class="blog-main-container">
+  <div class="blog-main-container" id="portfolio-blogs">
 
-    <div class="blog-card">
-      <img src="./images/nature1.jfif" alt="Mountain landscape">
-      <p class="blog-date">23 Oct 2026/ 300 comments</p>
-      <h3>Lorem ipsum dolor sit amet, consectetur adipiscing elit,</h3>
-    </div>
 
-    <div class="blog-card">
-      <img src="./images/nature3.jfif" alt="Autumn mountain landscape">
-      <p class="blog-date">23 Oct 2026/ 300 comments</p>
-      <h3>Lorem ipsum dolor sit amet, consectetur adipiscing elit,</h3>
-    </div>
-
-    <div class="blog-card">
-      <img src="./images/nature2.jfif" alt="Butterfly on a flower">
-      <p class="blog-date">23 Oct 2026/ 300 comments</p>
-      <h3>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</h3>
-    </div>
-
-    <div class="blog-card">
-      <img src="./images/images.jfif" alt="Feather by the water">
-      <p class="blog-date">23 Oct 2026/ 300 comments</p>
-      <h3>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</h3>
-    </div>
 
   </div>
 </section>
@@ -226,18 +207,14 @@
                 </div>
             </div>
 
-            <div class="contact-social-icons">
-                <ul>
-                <li><img src="./images/social_13051741.png" alt="whatsapp-icon" width="30" height="30"></li>
-                <li><img src="./images/linkedin_3991775.png" alt="linkedin-icon" width="30" height="30"></li>
-                <li><img src="./images/instagram_1384063.png" alt="instagram-icon" width="30" height="30"></li>
-                <li><img src="./images/social_12942327.png" alt="facebook-icon" width="30" height="30"></li>
-            </ul>
+            <div class="contact-community">
+                <button class="community-button">Join my community</button>
+
         </div>
 
         </div>
 
-        <form class="contact-form">
+        <form class="contact-form" id="contact-form">
 
             <input
                 type="text"
@@ -271,7 +248,7 @@
             ></textarea>
 
             <button type="submit">Submit</button>
-
+            <p id="contact-status" aria-live="polite"></p>
         </form>
 
     </div>
@@ -307,7 +284,12 @@
 
 
   </footer>
+<script src="./js/config.js"></script>
+<script src="./js/api.js"></script>
 
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+<script src="./script.js"></script>
 </body>
 
 </html>
