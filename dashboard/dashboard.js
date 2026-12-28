@@ -2,6 +2,8 @@
 
 // Select the add blog form
 const addBlogForm = document.querySelector("#add-blog-form");
+// Store the logged-in user
+let currentUser = null;
 
 if (addBlogForm) {
 
@@ -10,47 +12,145 @@ if (addBlogForm) {
     const blogImage = document.querySelector("#blog-image");
     const blogContent = document.querySelector("#blog-content");
 
-    // Function to add a blog
+    // Get the existing image preview container
+    const currentBlogImage = document.querySelector("#current-blog-image");
+
+   // Get the blog ID from the page URL
+   const urlParams = new URLSearchParams(window.location.search);
+   const blogId = urlParams.get("edit");
+
+  // Store the existing image URL
+   let existingImageUrl = null;
+     // Function to add a blog
     async function addBlog(event) {
+         event.preventDefault();
+       // Require an image when creating a new blog
+        if (!blogId && blogImage.files.length === 0) {
+            alert("Please select an image for your blog.");
+            return;
+          }
 
-        event.preventDefault();
+    // Find the submit button
+    const submitButton = addBlogForm.querySelector(
+        'button[type="submit"]'
+    );
 
-        // Create FormData to send the blog information
-        const formData = new FormData();
-
-        formData.append("title", blogTitle.value);
-        formData.append("description", blogContent.value);
-
-        // Add the image only if the user selected one
-        if (blogImage.files.length > 0) {
-            formData.append("image", blogImage.files[0]);
-        }
-
-        try {
-
-            // Send the blog to the backend
-            const result = await apiRequest("/blogs", {
-                method: "POST",
-                body: formData
-            });
-
-            alert(result.message);
-
-            // Go to the dashboard blogs page
-            window.location.href = "dashboard-blogs.html";
-
-        } catch (error) {
-
-            alert(error.message);
-
-        }
+    // Stop repeated submissions
+    if (submitButton.disabled) {
+        return;
     }
 
-    // Call the function when the form is submitted
-    addBlogForm.addEventListener("submit", addBlog);
+    // Disable the button immediately
+    submitButton.disabled = true;
+    submitButton.textContent = blogId ? "Updating..." : "Publishing...";
+
+    // Create FormData to send the blog information
+    const formData = new FormData();
+
+    formData.append("title", blogTitle.value);
+    formData.append("description", blogContent.value);
+
+    // Add the selected image
+    if (blogImage.files.length > 0) {
+        formData.append("image", blogImage.files[0]);
+    }
+
+    try {
+
+       // Send the blog to the backend
+let result;
+
+if (blogId) {
+
+    // Update the existing blog
+    result = await apiRequest(`/blogs/${blogId}`, {
+        method: "PUT",
+        body: formData
+    });
+
+} else {
+
+    // Create a new blog
+    result = await apiRequest("/blogs", {
+        method: "POST",
+        body: formData
+    });
 
 }
 
+        alert(result.message);
+
+        // Go to the dashboard blogs page
+        window.location.href = "dashboard-blogs.html";
+
+    } catch (error) {
+
+        alert(error.message);
+
+    } finally {
+
+        // Re-enable the button if the request fails
+        submitButton.disabled = false;
+        submitButton.textContent = blogId ? "Update blog" : "Submit";
+
+    }
+}
+
+// Function to load a blog for editing
+async function loadBlogForEditing() {
+
+    try {
+
+        // Retrieve the selected blog from the backend
+        const result = await apiRequest(`/blogs/${blogId}`);
+
+        const blog = result.data;
+
+        // Fill the form with the existing blog information
+        blogTitle.value = blog.title;
+        blogContent.value = blog.description;
+
+        // Store the existing image URL
+        existingImageUrl = blog.image_url;
+
+        // Display the existing image
+        if (existingImageUrl) {
+
+            const image = document.createElement("img");
+
+            image.src = existingImageUrl;
+            image.alt = "Current blog image";
+            image.style.maxWidth = "200px";
+
+            currentBlogImage.appendChild(image);
+
+        }
+
+        // Change the page heading
+        document.querySelector(".add-blog-section h2").textContent =
+            "Edit blog";
+
+        // Change the submit button text
+        addBlogForm.querySelector('button[type="submit"]').textContent =
+            "Update blog";
+
+    } catch (error) {
+
+        alert(error.message);
+
+    }
+
+}
+
+// Load the blog only when an edit ID exists
+if (blogId) {
+    loadBlogForEditing();
+}
+
+// Call the function when the form is submitted
+addBlogForm.addEventListener("submit", addBlog);
+
+} // End of the addBlogForm condition
 
 
 // =========================================
@@ -114,6 +214,13 @@ function displayBlogs(blogs) {
 
         editButton.appendChild(editImage);
 
+        // Open the add blog page to edit this blog
+        editButton.addEventListener("click", function() {
+
+        window.location.href = `dashboard-add-a-blog.html?edit=${blog.id}`;
+
+         });
+
         // Create the Delete button
         const deleteButton = document.createElement("button");
         deleteButton.type = "button";
@@ -125,6 +232,38 @@ function displayBlogs(blogs) {
         deleteImage.alt = "Delete blog icon";
 
         deleteButton.appendChild(deleteImage);
+
+        // Delete the selected blog
+deleteButton.addEventListener("click", async function() {
+
+    // Ask for confirmation
+    const confirmed = confirm(
+        `Are you sure you want to delete "${blog.title}"?`
+    );
+
+    if (!confirmed) {
+        return;
+    }
+
+    try {
+
+        // Send a delete request to the backend
+        const result = await apiRequest(`/blogs/${blog.id}`, {
+            method: "DELETE"
+        });
+
+        alert(result.message);
+
+        // Refresh the dashboard blog list
+        await loadDashboardBlogs(currentUser);
+
+    } catch (error) {
+
+        alert(error.message);
+
+    }
+
+});
 
         // Add buttons to the table row
         actionButtons.appendChild(editButton);
@@ -192,29 +331,40 @@ async function loadDashboardBlogs(user) {
 // Select the portfolio blog container
 const portfolioBlogs = document.querySelector("#portfolio-blogs");
 
-// Get the saved blogs
-const savedBlogs = JSON.parse(localStorage.getItem("blogs")) || [];
-
 
 // Function to display blogs in the portfolio
-function displayPortfolioBlogs() {
+async function displayPortfolioBlogs() {
 
-    savedBlogs.forEach(function(blog) {
+    try {
 
-        const blogCard = document.createElement("div");
+        // Get blogs from the backend
+        const result = await apiRequest("/blogs");
 
-        blogCard.classList.add("blog-card");
+        const savedBlogs = result.data;
 
-        blogCard.innerHTML = `
-            <img src="${blog.image}" alt="${blog.title}">
-            <p class="blog-date">${blog.date || ""}</p>
-            <h3>${blog.title}</h3>
-            <p>${blog.content}</p>
-        `;
+        // Display each blog
+        savedBlogs.forEach(function(blog) {
 
-        portfolioBlogs.appendChild(blogCard);
+            const blogCard = document.createElement("div");
 
-    });
+            blogCard.classList.add("blog-card");
+
+            blogCard.innerHTML = `
+                <img src="${blog.image_url}" alt="${blog.title}">
+                <p class="blog-date">${blog.created_at || ""}</p>
+                <h3>${blog.title}</h3>
+                <p>${blog.description}</p>
+            `;
+
+            portfolioBlogs.appendChild(blogCard);
+
+        });
+
+    } catch (error) {
+
+        console.error("Could not load portfolio blogs:", error);
+
+    }
 
 }
 
@@ -223,7 +373,6 @@ function displayPortfolioBlogs() {
 if (portfolioBlogs) {
     displayPortfolioBlogs();
 }
-
 
 // =========================================
 // PROFILE MENU AND LOGOUT
@@ -271,12 +420,12 @@ if (logoutButton) {
 async function initializeDashboard() {
 
     // Check whether the user is authenticated
-    const user = await checkAuth();
+    currentUser = await checkAuth();
 
     // Stop if the user is not authenticated
-    if (!user) {
-        return;
-    }
+    if (!currentUser) {
+    return;
+     }
 
     // Find the welcome message
     const welcomeMessage = document.querySelector(
@@ -285,10 +434,10 @@ async function initializeDashboard() {
 
     // Display the name of the logged-in user
     if (welcomeMessage) {
-        welcomeMessage.textContent = `Welcome back, ${user.name}`;
+        welcomeMessage.textContent = `Welcome back, ${currentUser.name}`;
     }
     // Load the logged-in user's blogs
-       await loadDashboardBlogs(user);
+       await loadDashboardBlogs(currentUser);
 
 }
 
